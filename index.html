@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zine Club</title>
+  <meta name="description" content="A directory of personal zines. Make yours. Send it to people you love.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zine Club">
+  <meta property="og:description" content="A directory of personal zines. Make yours. Send it to people you love.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #1a1a1a;
+      --muted:     #666;
+      --rule:      #d8d8d4;
+      --rule-dark: #222;
+      --cream:     #f7f5f0;
+      --paper:     #fdfcf9;
+      --green:     #1d4734;
+      --green-lt:  #aec2b4;
+      --max:       1100px;
+      --serif:     'Libre Baskerville', Georgia, serif;
+      --sans:      'Josefin Sans', Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+    /* HEADER */
+    .site-header {
+      padding: 48px 28px 32px;
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .wordmark {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(38px, 6vw, 56px);
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .header-right {
+      font-size: 14px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.9;
+    }
+
+    /* RULE BAR */
+    .rule-bar { border-top: 1px solid var(--rule-dark); border-bottom: 1px solid var(--rule-dark); }
+
+    .rule-bar .wrap { display: flex; flex-wrap: wrap; }
+
+    .rule-bar .item {
+      flex: 1 1 200px;
+      padding: 16px 24px;
+      font-size: 14px;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-right: 1px solid var(--rule);
+    }
+
+    .rule-bar .item:last-child { border-right: none; }
+
+    /* INTRO */
+    .intro { padding: 72px 0 56px; }
+
+    .intro .inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+    .intro h2 {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(24px, 3vw, 36px);
+      line-height: 1.35;
+      margin-bottom: 24px;
+    }
+
+    .intro p { font-size: 16px; color: #444; margin-bottom: 16px; }
+
+    .steps { list-style: none; counter-reset: step; }
+
+    .steps li { counter-increment: step; display: flex; gap: 20px; margin-bottom: 32px; }
+
+    .steps li::before {
+      content: "0" counter(step);
+      font-family: var(--serif);
+      font-size: 36px;
+      color: var(--green-lt);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 52px;
+    }
+
+    .step-body h3 { font-family: var(--serif); font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .step-body p  { font-size: 14px; color: #555; margin: 0; }
+
+    /* DIRECTORY */
+    .directory { border-top: 1px solid var(--rule-dark); padding: 64px 0; background: var(--cream); }
+
+    .dir-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .dir-header h2 {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 400;
+    }
+
+    .dir-note { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+
+    .zine-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--rule); }
+
+    .zine-card {
+      background: var(--paper);
+      padding: 28px 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .zine-meta { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+    .freq-pip {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green-lt);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .zine-title { font-family: var(--serif); font-weight: 700; font-size: 18px; line-height: 1.25; }
+
+    .zine-maker { font-family: var(--serif); font-style: italic; font-size: 13px; color: var(--muted); }
+
+    .zine-desc { font-size: 16px; color: #444; line-height: 1.65; flex: 1; }
+
+    .zine-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
+    .zine-tag {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      /* border: 1px solid var(--rule); */
+      padding: 3px 8px;
+      color: var(--muted);
+    }
+
+    .zine-subscribe {
+      margin: 12px;
+      display: inline-block;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--green);
+      /* border: none; */
+      border: 1px solid var(--green);
+      cursor: pointer;
+      background: none;
+      font-family: var(--sans);
+      transition: opacity 0.2s;
+    }
+
+    .zine-subscribe:hover { opacity: 0.6; }
+
+    /* LIST CTA */
+    .list-cta { padding: 80px 0; }
+
+    .list-cta .inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+    .list-cta h2 {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(26px, 3.5vw, 40px);
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    .list-cta p { font-size: 14px; color: #444; margin-bottom: 14px; }
+
+    .fine-print { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+    /* FORM */
+    .zine-form { background: var(--cream); padding: 36px; border: 1px solid var(--rule); }
+
+    .form-title { font-family: var(--serif); font-size: 16px; font-weight: 700; margin-bottom: 20px; }
+
+    .form-row { margin-bottom: 16px; }
+
+    .form-row label {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .form-row input,
+    .form-row textarea,
+    .form-row select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--rule);
+      background: #fff;
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    .form-row input:focus,
+    .form-row textarea:focus,
+    .form-row select:focus { border-color: var(--ink); }
+
+    .form-row textarea { resize: vertical; min-height: 88px; }
+
+    .form-submit {
+      width: 100%;
+      padding: 13px;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-top: 4px;
+    }
+
+    .form-submit:hover { opacity: 0.85; }
+
+    /* ABOUT STRIP */
+    .about-strip {
+      border-top: 1px solid var(--rule-dark);
+      border-bottom: 1px solid var(--rule-dark);
+      background: var(--green);
+      padding: 56px 0;
+    }
+
+    .about-strip .inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+
+    .about-item h3 {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 18px;
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .about-item p { font-size: 13px; color: rgba(255,255,255,0.72); line-height: 1.75; }
+
+    /* FOOTER */
+    footer {
+      padding: 28px 28px;
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .foot-title { font-family: var(--serif); font-style: italic; font-size: 16px; }
+    .foot-note  { font-size: 12px; color: var(--muted); }
+
+    /* MODAL */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal {
+      background: var(--paper);
+      padding: 40px;
+      max-width: 440px;
+      width: 100%;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 20px;
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--muted);
+      line-height: 1;
+    }
+
+    .modal h3 {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+
+    .modal-zine-name { font-size: 12px; color: var(--muted); letter-spacing: 0.05em; margin-bottom: 24px; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade { opacity: 0; animation: fadeUp 0.65s ease forwards; }
+    .fade-d1 { animation-delay: 0.05s; }
+    .fade-d2 { animation-delay: 0.18s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 860px) {
+      .intro .inner,
+      .list-cta .inner { grid-template-columns: 1fr; gap: 40px; }
+      .zine-grid         { grid-template-columns: 1fr 1fr; }
+      .about-strip .inner { grid-template-columns: 1fr; gap: 32px; }
+      .rule-bar .item    { border-right: none; border-bottom: 1px solid var(--rule); }
+      .rule-bar .item:last-child { border-bottom: none; }
+    }
+
+    @media (max-width: 540px) {
+      .zine-grid  { grid-template-columns: 1fr; }
+      .site-header { flex-direction: column; align-items: flex-start; }
+      .header-right { text-align: left; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="site-header">
+      <span class="wordmark fade fade-d1">zine club</span>
+      <div class="header-right fade fade-d2">
+        Discover your favourite zines and zine-makers ❤️
+      </div>
+    </div>
+    <div class="rule-bar">
+      <div class="wrap">
+        <div class="item">Personal &amp; handmade</div>
+        <div class="item">Printed &amp; mailed</div>
+        <div class="item">Touch grass </div>
+        <div class="item">Analog is nice </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTRO -->
+  <section class="intro">
+    <div class="wrap">
+      <div class="inner">
+        <div>
+          <h2>A directory of zines made by artists, writers, real people.</h2>
+          <p>Zine Club is a simple listing space for personal publications. If you make a zine — a cooking column, a nature diary, a film letter, a photo sheet, 
+            anything — you can list it here so your friends and subscribers know it exists and can sign up to receive copies in the mail.</p>
+          <p>Payments and postage are between you and your subscribers, worked out however you like. This directory is simply where you're found.</p>
+          <p> Gallery designed for discovery. No feeds. No follower counts. No vanity metrics.</p>
+
+        </div>
+        <div>
+          <ol class="steps">
+            <li>
+              <div class="step-body">
+                <h3>List your zine</h3>
+                <p>Fill out a short form: your zine's name, what it's about, how often it goes out, and how people can get in touch to subscribe.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-body">
+                <h3>Friends sign up</h3>
+                <p>People who want a copy leave their mailing address with you directly. You decide who gets/stays on the list.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-body">
+                <h3>Print and send</h3>
+                <p>Make your zine however you like — risograph, laser printer, photocopier, handstamp. Fold it, stuff it, post it.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-body">
+                <h3>Post Updates</h3>
+                <p>If anything changes, you're exploring new interests, or if you want to pause/restart your zine practice, use this space to keep your friends posted.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECTORY -->
+  <section class="directory">
+    <div class="wrap">
+      <div class="dir-header">
+        <h2>Zine Gallery</h2>
+        <span class="dir-note">Listed zines &middot; updated March 2026</span>
+      </div>
+
+      <div class="zine-grid">
+
+        <div class="zine-card">
+          <span class="zine-meta"><span class="freq-pip"></span>Quarterly &middot; UK</span>
+          <div class="zine-title">Weird Walk</div>
+          <div class="zine-maker">by James, Mick &amp; Chris</div>
+          <p class="zine-desc">Three friends who spent long stretches roaming the British countryside felt compelled to write it down. Folklore, foraging, stone circles, old maps, and the kind of history that hides in hedgerows. Dense and beautiful.</p>
+          <div class="zine-tags">
+            <span class="zine-tag">Nature</span>
+            <span class="zine-tag">Folklore</span>
+            <span class="zine-tag">Walking</span>
+          </div>
+          <button class="zine-subscribe" onclick="openModal('Weird Walk')">Subscribe</button>
+        </div>
+
+        <div class="zine-card">
+          <span class="zine-meta"><span class="freq-pip"></span>Biannual &middot; Global</span>
+          <div class="zine-title">Sweet-thang</div>
+          <div class="zine-maker">Collective publication</div>
+          <p class="zine-desc">A print zine by Black creatives worldwide, built collaboratively with artists who share a commitment to zine culture, radical publishing, and art as activism. Each issue is a different visual conversation.</p>
+          <div class="zine-tags">
+            <span class="zine-tag">Art</span>
+            <span class="zine-tag">Activism</span>
+            <span class="zine-tag">Collaborative</span>
+          </div>
+          <button class="zine-subscribe" onclick="openModal('Sweet-thang')">Subscribe</button>
+        </div>
+
+        <div class="zine-card">
+          <span class="zine-meta"><span class="freq-pip"></span>Irregular &middot; London</span>
+          <div class="zine-title">Polyester</div>
+          <div class="zine-maker">by Ione Gamble</div>
+          <p class="zine-desc">Self-published, intersectional feminist arts and culture. Bridges cyber and IRL feminism through pop culture, music, and the internet — opinionated, funny, earnest. The kind of magazine that feels like a letter from a brilliant friend.</p>
+          <div class="zine-tags">
+            <span class="zine-tag">Feminism</span>
+            <span class="zine-tag">Culture</span>
+            <span class="zine-tag">Art</span>
+          </div>
+          <button class="zine-subscribe" onclick="openModal('Polyester')">Subscribe</button>
+        </div>
+
+        <div class="zine-card">
+          <span class="zine-meta"><span class="freq-pip"></span>Monthly &middot; Philadelphia</span>
+          <div class="zine-title">Dinner Notes</div>
+          <div class="zine-maker">by Rahel T.</div>
+          <p class="zine-desc">A personal cooking zine that started as notes taken while trying to recreate her grandmother's recipes from memory. Now eight issues in: recipes, failures, sourcing stories, and occasional restaurant criticism. Risograph printed, 12 pages.</p>
+          <div class="zine-tags">
+            <span class="zine-tag">Food</span>
+            <span class="zine-tag">Personal</span>
+            <span class="zine-tag">Recipes</span>
+          </div>
+          <button class="zine-subscribe" onclick="openModal('Dinner Notes')">Subscribe</button>
+        </div>
+
+        <div class="zine-card">
+          <span class="zine-meta"><span class="freq-pip"></span>Seasonal &middot; Bangalore</span>
+          <div class="zine-title">Signal &amp; Noise</div>
+          <div class="zine-maker">by Priya K. &amp; Aditya M.</div>
+          <p class="zine-desc">A zine about technology, cities, and the texture of everyday life in South Asia. Long-form essays, annotated screenshots, transit maps, and the occasional hand-drawn diagram. Printed on newsprint, mailed in a brown envelope.</p>
+          <div class="zine-tags">
+            <span class="zine-tag">Tech</span>
+            <span class="zine-tag">Cities</span>
+            <span class="zine-tag">Essays</span>
+          </div>
+          <button class="zine-subscribe" onclick="openModal('Signal &amp; Noise')">Subscribe</button>
+        </div>
+
+        <div class="zine-card">
+          <span class="zine-meta"><span class="freq-pip"></span>Bimonthly &middot; New York</span>
+          <div class="zine-title">Slow Cinema Letter</div>
+          <div class="zine-maker">by Marcus O.</div>
+          <p class="zine-desc">A two-page letter about a single film, mailed to whoever asks. Each issue covers one slow, quiet movie: plot summary, scene analysis, a note on why it matters. Typed on a Hermes 3000 and photocopied at the library.</p>
+          <div class="zine-tags">
+            <span class="zine-tag">Film</span>
+            <span class="zine-tag">Letter</span>
+            <span class="zine-tag">Criticism</span>
+          </div>
+          <button class="zine-subscribe" onclick="openModal('Slow Cinema Letter')">Subscribe</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LIST YOUR ZINE -->
+  <section class="list-cta">
+    <div class="wrap">
+      <div class="inner">
+        <div>
+          <h2>List your zine here.</h2>
+          <p>If you make a zine — or are thinking about starting one — you can add it to this directory. It takes about two minutes. There is no charge, no contract, no algorithm deciding who sees it.</p>
+          <p>When someone wants to subscribe, they contact you directly. You handle the list, the postage, and anything else however you see fit.</p>
+          <p class="fine-print">Payments between makers and readers are currently unmediated. We may add optional tools for this in a future version.</p>
+        </div>
+        <div class="zine-form">
+          <div class="form-title">Add your zine</div>
+          <div class="form-row">
+            <label>Zine name</label>
+            <input type="text" placeholder="e.g. The Afternoon Letter">
+          </div>
+          <div class="form-row">
+            <label>Your name or handle</label>
+            <input type="text" placeholder="e.g. Jo M.">
+          </div>
+          <div class="form-row">
+            <label>What is it about?</label>
+            <textarea placeholder="A short description — two or three sentences is fine."></textarea>
+          </div>
+          <div class="form-row">
+            <label>How often does it go out?</label>
+            <select>
+              <option value="">Select frequency</option>
+              <option>Monthly</option>
+              <option>Bimonthly</option>
+              <option>Quarterly</option>
+              <option>Seasonal</option>
+              <option>Biannual</option>
+              <option>Irregular</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Contact for subscribers (email or link)</label>
+            <input type="text" placeholder="e.g. hello@yourzine.com">
+          </div>
+          <button class="form-submit" type="button">List my zine</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT STRIP -->
+  <div class="about-strip">
+    <div class="wrap">
+      <div class="inner">
+        <div class="about-item">
+          <h3>What counts as a zine?</h3>
+          <p>Anything self-produced, self-published, and distributed in small numbers: photocopied newsletters, risograph booklets, typewritten letters, hand-stamped broadsheets. If you made it yourself and mailed it to people, it qualifies.</p>
+        </div>
+        <div class="about-item">
+          <h3>Does it have to look professional?</h3>
+          <p>Absolutely not. Zines exist precisely because the bar is a photocopier and an afternoon. Handwriting is fine. Smudgy ink is fine. What matters is that it exists and someone made it.</p>
+        </div>
+        <div class="about-item">
+          <h3>Can I charge for it?</h3>
+          <p>Yes — that's between you and your subscribers. We don't intermediate or take a cut. We may offer optional tools in a future version, but the decision is always yours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="foot-title">zine club</span>
+    <span class="foot-note">A directory for personal publications.</span>
+  </footer>
+
+  <!-- SUBSCRIBE MODAL -->
+  <div class="modal-bg" id="modal-bg" onclick="closeModalOnBg(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+      <h3>Subscribe to this zine</h3>
+      <p class="modal-zine-name" id="modal-zine-name"></p>
+      <div class="form-row">
+        <label>Your name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-row">
+        <label>Mailing address</label>
+        <textarea placeholder="Street address, city, postcode, country" style="min-height:72px;"></textarea>
+      </div>
+      <div class="form-row">
+        <label>Email (so the maker can confirm)</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <button class="form-submit" type="button" onclick="closeModal()">Send subscription request</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal(name) {
+      document.getElementById('modal-zine-name').textContent = name;
+      document.getElementById('modal-bg').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('modal-bg').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function closeModalOnBg(e) {
+      if (e.target === document.getElementById('modal-bg')) closeModal();
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+
+</body>
+</html>
